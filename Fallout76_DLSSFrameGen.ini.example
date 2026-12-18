@@ -1,0 +1,66 @@
+; Copy to Fallout76_DLSSFrameGen.ini in Data\XSCAL\Framegen. The Frame Generation
+; section of xScal's ~ menu edits the same settings. The file is read once at
+; startup; edits while the game runs are overwritten on the next menu save.
+
+[Upscaling]
+; DLSS (NVIDIA RTX), FSR (any GPU, FSR 4 on Radeon RX 7000/9000) or XeSS
+; (Intel, or other GPUs with DP4a). Frame Generation uses the same provider
+; unless [FrameGeneration] Provider names another.
+Provider=DLSS
+; Off keeps the game's TAA. Native = DLAA / FSR / XeSS native AA. Quality,
+; Balanced, Performance render smaller and upscale (mip bias log2(render/native)).
+; Supersample renders native, reconstructs at 1.5x and resolves with Lanczos2.
+; Keep the game's TAA enabled in every mode except Off.
+Mode=Off
+; DLSS render preset: 0 = Default, 11 = K, 12 = L, 13 = M.
+DLSSPreset=0
+; Sharpening after upscaling, 0.00 to 1.00 (0.00 = off). Supersample always
+; sharpens with strength 0.5 + 0.5 * value.
+Sharpness=0.00
+
+[DLSS5]
+; 1 runs NVIDIA's neural renderer on the DLSS output (Provider=DLSS only).
+; Needs nvngx_dlssnr.dll in Plugins\upscalers\dlss_nr (not shipped). On failure
+; DLSS carries on without it, see xscal.log.
+Enabled=0
+; Look, 1 to 3.
+Style=1
+; 0.00 to 2.00.
+Intensity=1.00
+LocalTone=1.00
+LocalStructure=1.00
+; -1.00 to 1.00. -1.00 follows LocalStructure.
+SkinStructure=-1.00
+
+[FrameGeneration]
+; 1 starts Frame Generation with the game. The menu toggles it at runtime;
+; changing the provider needs a restart.
+Enabled=0
+; Empty uses [Upscaling] Provider. DLSS or FSR picks another one (e.g. DLSS
+; upscaling with FSR Frame Generation). No XeSS Frame Generation.
+Provider=
+; Output frames per rendered frame: 2 to 6 for DLSS (above 2 needs RTX 50, or
+; RTX 40 via the bundled unlock), 2 only for FSR.
+Multiplier=2
+; 1 writes Fallout76_DLSSFrameGen_frame_generation.csv beside the plugin.
+PacingTrace=0
+; Highest output fps. Auto stays under the refresh rate while V-Sync makes
+; presents wait (in-game or driver-forced). Off never caps. 30 to 1000 caps
+; at that many fps.
+OutputCap=Auto
+
+[NVIDIA]
+; Reflex: 0 = Off, 1 = On, 2 = On + Boost. DLSS Frame Generation uses On
+; while this is 0.
+Reflex=0
+; 1 keeps HUD elements out of DLSS generated frames.
+SeparateHud=1
+; DLSS FG preset: 0 = Default (game/driver), 1 = A, 2 = B, 3 = C (faster, turns off Separate HUD).
+FrameGenerationPreset=0
+; 1 writes Streamline's sl.log beside the plugin. Needs a restart.
+StreamlineLog=0
+
+[ReShade]
+; Auto hosts ReShade64.dll when it and ReShade.ini are beside the game exe.
+; Off disables hosting. On also reports missing files in xscal.log.
+Mode=Auto

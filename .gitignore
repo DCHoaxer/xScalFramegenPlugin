@@ -1,0 +1,10 @@
+# SDK runtime DLLs are not tracked. Put them back into external/ before
+# building (see README).
+/external/**/*.dll
+# IDA databases
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
